@@ -1,0 +1,87 @@
+* { box-sizing: border-box }
+body, h1, p { margin: 0 }
+body { background: #15043d; color: #ffedf0; overflow: hidden }
+main {
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+picture, picture img, canvas, #sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+picture img { object-fit: cover; object-position: 50% 100% }
+canvas, section img { image-rendering: pixelated }
+section {
+  position: absolute;
+  top: 11.2%;
+  width: min(73vw, 80vh);
+  width: min(73vw, 80dvh);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+section img { display: block; margin: auto; height: auto; width: 100% }
+h1 img:first-child { width: 49% }
+h1 img + img { margin-top: -1.5% }
+p { width: 45%; margin: 2.5% auto 0 }
+button {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#sky:focus-visible { outline: 2px dashed #ffd2ef; outline-offset: -6px }
+#motion {
+  position: absolute;
+  right: max(env(safe-area-inset-right), 10px, 1.4vw);
+  top: max(env(safe-area-inset-top), 10px, 1.6vh);
+  width: 46px;
+  height: 46px;
+  opacity: 0.78;
+}
+#motion svg { width: 17px; display: block; margin: auto }
+#motion:hover, #motion:focus-visible { color: #ffaddb; opacity: 1 }
+#motion:focus-visible { outline: 2px dashed }
+#motion .play, .still #motion .pause { display: none }
+.still #motion .play { display: inline }
+@media (max-aspect-ratio: 2/3) {
+  picture img { object-position: 50% 94% }
+  section { width: 92%; top: 20% }
+  h1 img:first-child { width: 57% }
+  h1 img + img { margin-top: 1% }
+  p { width: 57%; margin-top: 6% }
+}
+@media (max-aspect-ratio: 2/3) and (min-aspect-ratio: 11/20) {
+  section { top: 15% }
+  p { width: 53%; margin-top: 3% }
+}
+@media (min-aspect-ratio: 16/9) {
+  picture img { object-fit: fill }
+}
+@media (prefers-reduced-motion: no-preference) {
+  section img { animation: hello .6s cubic-bezier(.18,.85,.34,1.22) backwards }
+  h1 img + img { animation-delay: .12s }
+  p img { animation-delay: .38s }
+  .still section img { animation-play-state: paused; opacity: 1 !important; transform: none !important }
+}
+@keyframes hello {
+  from { opacity: 0; transform: translateY(12%) scale(.925) }
+  to { opacity: 1; transform: translateY(0) scale(1) }
+}
+@media (min-aspect-ratio: 667/1000) and (max-aspect-ratio: 94/100) {
+  section { top: 17%; width: 80% }
+  p { margin-top: 3.25%; width: 49% }
+}
+@media (min-aspect-ratio: 94/100) and (max-aspect-ratio: 126/100) {
+  section { width: 71%; top: 12.5% }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#16053c">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="A little piece of the night sky for you.">
+  <meta property="og:title" content="For you ♡">
+  <meta property="og:description" content="December 27">
+  <meta property="og:image" content="https://nagazta.github.io/midnight-27/meadow.jpg">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <title>For you ♡ · December 27</title>
+  <link rel="icon" href="heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="night.css">
+  <script src="night.js" defer></script>
+</head>
+<body>
+  <main>
+    <picture>
+      <source media="(max-aspect-ratio: 2/3)" srcset="portrait.jpg">
+      <img src="meadow.jpg" fetchpriority="high" alt="Two cats nestled together among pink flowers, watching a purple sky over a lake.">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <section aria-label="December 27">
+      <h1><img src="happy.svg" alt="Happy"> <img src="monthsarry.svg" alt="monthsarry"></h1>
+      <p><img src="love.svg" alt="Iloveeyouu"></p>
+    </section>
+    <button id="sky" aria-label="Make a heart-shaped firework"></button>
+    <button id="motion" hidden aria-label="Pause animation" title="Pause animation">
+      <svg aria-hidden="true" viewBox="0 0 14 14" fill="currentColor">
+        <path class="pause" d="M2 1h3v12H2zM9 1h3v12H9z"/>
+        <path class="play" d="M3 1h2v1h2v1h2v2h2v1h2v2h-2v1H9v2H7v1H5v1H3z"/>
+      </svg>
+    </button>
+  </main>
+</body>
+</html>
